@@ -43,7 +43,7 @@ fun App() {
     LaunchedEffect(Unit) {
         simulator.newsStream()
             .collect { news ->
-                if (allNews.size >= 80) allNews.removeAt(0) // simpan lebih banyak
+                if (allNews.size >= 80) allNews.removeAt(0) 
                 allNews.add(news)
             }
     }
@@ -53,12 +53,10 @@ fun App() {
             val q = searchText.trim()
             val base = allNews.toList()
 
-            // filter kategori
             val byCategory =
                 if (selectedCategory == "All") base
                 else base.filter { it.category == selectedCategory }
 
-            // filter search
             if (q.isBlank()) byCategory
             else byCategory.filter {
                 it.title.contains(q, ignoreCase = true) ||
@@ -74,7 +72,6 @@ fun App() {
         ) {
             Column(Modifier.fillMaxSize()) {
 
-                // Header biru
                 Surface(color = MaterialTheme.colorScheme.primary) {
                     Row(
                         Modifier.fillMaxWidth().padding(16.dp),
@@ -105,7 +102,6 @@ fun App() {
                     Modifier.fillMaxSize().padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    // Search bar
                     OutlinedTextField(
                         value = searchText,
                         onValueChange = { searchText = it },
