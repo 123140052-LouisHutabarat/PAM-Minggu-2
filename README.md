@@ -37,6 +37,5 @@ Aplikasi akan berjalan otomatis (tanpa tombol Start).
 - Ketik di search untuk mencari judul/kategori
 - Tekan **Baca detail** untuk melihat detail dan menambah Read count
 
-Dokumentasi App
 ![Screenshot](https://github.com/user-attachments/assets/e09634de-40f6-4074-9fef-096283a9c3bd)
 
